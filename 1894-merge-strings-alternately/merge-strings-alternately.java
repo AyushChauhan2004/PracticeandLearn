@@ -1,19 +1,16 @@
 class Solution {
     public String mergeAlternately(String word1, String word2) {
-        StringBuilder sb = new StringBuilder();
-        int min = Math.min( word1.length(), word2.length());
+        StringBuilder result = new StringBuilder();
         int i = 0;
-        while(i!=min){
-            sb.append(word1.charAt(i));
-            sb.append(word2.charAt(i));
+        while (i < word1.length() || i < word2.length()) {
+            if (i < word1.length()) {
+                result.append(word1.charAt(i));
+            }
+            if (i < word2.length()) {
+                result.append(word2.charAt(i));
+            }
             i++;
         }
-        if(word1.length()>min){
-            sb.append(word1.substring(i));
-        }
-        else if(word2.length()>min){
-            sb.append(word2.substring(i));
-        }
-        return sb.toString();
+        return result.toString();
     }
 }
